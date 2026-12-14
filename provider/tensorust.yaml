@@ -4,7 +4,7 @@ identity:
   label:
     en_US: Tensorust
   description:
-    en_US: Screen businesses against US restricted-party lists and check OFAC 50% ownership exposure, look up live LLM API
+    en_US: Screen businesses against US restricted-party and global sanctions lists, run KYB checks with OFAC, EU and UK ownership tests, look up live LLM API
       prices and price changes, and check drone flight points against FAA airspace and TFRs. Read-only, with Tensorust API
       keys.
   icon: icon.svg
@@ -21,7 +21,7 @@ credentials_for_provider:
     placeholder:
       en_US: urp_...
     help:
-      en_US: For Screen Business and Ownership Exposure. Get a key at tensorust.com/restricted-parties.
+      en_US: For Screen Business, Ownership Exposure and KYB Check (KYB needs a global plan key). Get a key at tensorust.com/restricted-parties.
     url: https://tensorust.com/restricted-parties?channel=dify
   llm_prices_key:
     type: secret-input
@@ -46,6 +46,7 @@ credentials_for_provider:
 tools:
 - tools/screen_business.yaml
 - tools/ownership_exposure.yaml
+- tools/kyb_check.yaml
 - tools/llm_model_price.yaml
 - tools/llm_price_changes.yaml
 - tools/airspace_check.yaml

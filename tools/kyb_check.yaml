@@ -1,0 +1,56 @@
+identity:
+  name: kyb_check
+  author: tensorust
+  label:
+    en_US: KYB Check
+description:
+  human:
+    en_US: Screen a company, its owners and its officers against global sanctions lists (OFAC, UN, EU, UK, Canada, Australia)
+      and US restricted lists, with OFAC, EU and UK ownership tests. Needs a global plan key.
+  llm: KYB check in one call. Screens a company, its owners and its officers against the OFAC SDN and non-SDN, UN Security
+    Council, EU, UK, Canada and Australia sanctions lists and the US restricted-party lists, and tests known and declared
+    ownership under the OFAC 50 Percent Rule (aggregated, 50 percent or more) and the EU and UK ownership-and-control rules
+    (one owner over 50 percent, or control). Returns a decision (hit, review or clear), the reasons, the declared ownership
+    verdict per rule and each party's matches. Evidence for a compliance review, not a legal determination.
+parameters:
+- name: company
+  type: string
+  required: true
+  label:
+    en_US: Company name
+  human_description:
+    en_US: Legal name of the company, e.g. Acme Trading Ltd.
+  llm_description: Legal name of the company being onboarded, 2 to 200 characters.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+  human_description:
+    en_US: Optional two-letter ISO registration country, e.g. GB.
+  llm_description: Optional ISO 3166-1 alpha-2 registration country of the company. Leave empty if unknown.
+  form: llm
+- name: owners
+  type: string
+  required: false
+  label:
+    en_US: Owners
+  human_description:
+    en_US: One owner per line as `Name | percent`, or a JSON array of {name, type, pct, country, dob}.
+  llm_description: Known owners. Either one per line as `Name | percent` (e.g. `Jane Doe | 60`), or a JSON array of objects
+    with name, type (person or company), pct (0-100), country and dob. Up to 50 owners and officers in total.
+  form: llm
+- name: officers
+  type: string
+  required: false
+  label:
+    en_US: Officers
+  human_description:
+    en_US: One director or officer per line, or a JSON array of {name, role, country, dob}.
+  llm_description: Directors and officers. Either one name per line, or a JSON array of objects with name, role, country and
+    dob.
+  form: llm
+extra:
+  python:
+    source: tools/kyb_check.py

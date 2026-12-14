@@ -9,6 +9,7 @@ from dify_plugin.errors.tool import ToolProviderCredentialValidationError
 
 from provider.tensorust import TensorustProvider
 from tools.airspace_check import AirspaceCheckTool
+from tools.kyb_check import KybCheckTool
 from tools.llm_model_price import LlmModelPriceTool
 from tools.llm_price_changes import LlmPriceChangesTool
 from tools.ownership_exposure import OwnershipExposureTool
@@ -21,6 +22,7 @@ KEYS = {"restricted_parties_key": FEED, "llm_prices_key": PRICES, "uas_key": UAS
 TOOLS = {
     "screen_business": "ScreenBusinessTool",
     "ownership_exposure": "OwnershipExposureTool",
+    "kyb_check": "KybCheckTool",
     "llm_model_price": "LlmModelPriceTool",
     "llm_price_changes": "LlmPriceChangesTool",
     "airspace_check": "AirspaceCheckTool",
@@ -307,3 +309,20 @@ def test_manifest_provider_and_tools_agree():
         tool = yaml.safe_load(Path(ROOT, path).read_text(encoding="utf-8"))
         assert tool["identity"]["author"] == manifest["author"]
         assert Path(ROOT, tool["extra"]["python"]["source"]).is_file()
+
+
+def test_kyb_check_posts_company_owners_and_officers(http):
+    http.reply({"decision": "review", "reasons": ["owner Jane Doe: review"]})
+    messages = run(KybCheckTool, {"company": " Acme Trading Ltd ", "country": "gb", "owners": "Jane Doe | 60\nNorthwind Holdings | 40%",
+                                  "officers": '[{"name": "John Roe", "role": "director"}]'})
+    call = http.calls[0]
+    assert (call["method"], call["url"]) == ("POST", "https://feed.tensorust.com/v1/kyb")
+    assert call["json"] == {"company": {"name": "Acme Trading Ltd", "country": "GB"},
+                            "owners": [{"name": "Jane Doe", "pct": 60.0}, {"name": "Northwind Holdings", "pct": 40.0}],
+                            "officers": [{"name": "John Roe", "role": "director"}]}
+    assert jsons(messages) == [{"decision": "review", "reasons": ["owner Jane Doe: review"]}]
+
+
+def test_kyb_check_rejects_bad_owner_lines_before_any_request(http):
+    messages = run(KybCheckTool, {"company": "Acme Trading Ltd", "owners": "Jane Doe | sixty"})
+    assert not http.calls and "number" in texts(messages)[0]
