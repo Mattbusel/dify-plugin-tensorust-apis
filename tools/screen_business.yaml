@@ -1,0 +1,45 @@
+identity:
+  name: screen_business
+  author: tensorust
+  label:
+    en_US: Screen Business
+description:
+  human:
+    en_US: Screen a business against US restricted-party lists (DoD 1260H, Section 889, FCC Covered List, UFLPA, BIOSECURE,
+      OFAC) and owned or controlled affiliates, with a hit, review or clear decision.
+  llm: Screens one business name against the US restricted-party lists (DoD 1260H Chinese military companies, Section 889
+    covered telecom and video surveillance, FCC Covered List, UFLPA forced-labor entity list, BIOSECURE, OFAC SDN and
+    Consolidated lists) as of a date, including affiliates covered through ownership (OFAC 50 Percent Rule, BIS Affiliates
+    Rule). Returns a decision (hit, review or clear), the reasons, list hits with listing dates, rule flags with citations,
+    sanctions hits and the lists checked. A screen is evidence for review, not a legal determination.
+parameters:
+- name: name
+  type: string
+  required: true
+  label:
+    en_US: Business name
+  human_description:
+    en_US: Legal or registered business name, e.g. Huawei Technologies.
+  llm_description: Legal or registered name of the business, 2 to 200 characters, e.g. Huawei Technologies.
+  form: llm
+- name: country
+  type: string
+  required: false
+  label:
+    en_US: Country
+  human_description:
+    en_US: Optional two-letter ISO country code, e.g. CN.
+  llm_description: Optional ISO 3166-1 alpha-2 country code of the business, e.g. CN. Leave empty if unknown.
+  form: llm
+- name: as_of
+  type: string
+  required: false
+  label:
+    en_US: As of date
+  human_description:
+    en_US: Optional date for a point-in-time screen, YYYY-MM-DD. Default today.
+  llm_description: Optional date YYYY-MM-DD to screen against the lists as they stood on that day. Leave empty for today.
+  form: llm
+extra:
+  python:
+    source: tools/screen_business.py

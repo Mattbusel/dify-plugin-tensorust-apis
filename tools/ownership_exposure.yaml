@@ -1,0 +1,35 @@
+identity:
+  name: ownership_exposure
+  author: tensorust
+  label:
+    en_US: Ownership Exposure
+description:
+  human:
+    en_US: Whether a business is covered under the OFAC 50 Percent Rule or the BIS Affiliates Rule through known ownership
+      chains, with each owner and the path.
+  llm: Checks whether a business is covered under the OFAC 50 Percent Rule and the BIS Affiliates Rule through known
+    ownership chains. Returns the aggregate share held by listed owners, each contributing owner, the ownership path edge by
+    edge, the companies under the entity that the same test covers, and the current status of each rule. Evidence, not a
+    legal determination.
+parameters:
+- name: name
+  type: string
+  required: false
+  label:
+    en_US: Business name
+  human_description:
+    en_US: Business name, e.g. Huawei Technologies. Enter a name or an entity ID.
+  llm_description: Business name, 2 to 200 characters. Pass either name or entity_id.
+  form: llm
+- name: entity_id
+  type: string
+  required: false
+  label:
+    en_US: Entity ID
+  human_description:
+    en_US: Optional entity_id from a Screen Business answer.
+  llm_description: Optional entity_id taken from a Screen Business answer. When set, it is used instead of the name.
+  form: llm
+extra:
+  python:
+    source: tools/ownership_exposure.py

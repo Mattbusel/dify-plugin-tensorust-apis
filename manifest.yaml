@@ -1,0 +1,39 @@
+version: 0.0.1
+type: plugin
+author: tensorust
+name: tensorust
+label:
+  en_US: Tensorust
+description:
+  en_US: Screen businesses against US restricted-party lists and check OFAC 50% ownership exposure, look up live LLM API
+    prices and price changes, and check drone flight points against FAA airspace and TFRs. Read-only, with Tensorust API keys.
+icon: icon.svg
+created_at: '2026-12-14T00:00:00Z'
+privacy: PRIVACY.md
+repo: https://github.com/Mattbusel/dify-plugin-tensorust-apis
+contact: mattbusel@tensorust.com
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+  - provider/tensorust.yaml
+meta:
+  version: 0.0.1
+  minimum_dify_version: 1.0.0
+  arch:
+  - amd64
+  - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main
+tags:
+- search
+- business
+- finance
+network:
+  domains:
+  - feed.tensorust.com
+  - prices.tensorust.com
+  - uas.tensorust.com

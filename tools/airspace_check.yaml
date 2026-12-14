@@ -1,0 +1,64 @@
+identity:
+  name: airspace_check
+  author: tensorust
+  label:
+    en_US: Drone Airspace Check
+description:
+  human:
+    en_US: Check drone flight points against live FAA airspace, restrictions, UAS facility maps and temporary flight
+      restrictions (TFRs).
+  llm: Checks one point or a list of drone flight points against live FAA data (controlled and special use airspace,
+    prohibited areas, national defense airspace, national security UAS flight restrictions, UAS facility map ceilings,
+    FRIAs, stadiums and current TFRs). Returns each hit with code, severity (critical, high, medium, advisory), layer, name
+    and detail, the sources used, and any data layer that could not be read. Not a substitute for official FAA
+    authorization (LAANC or DroneZone).
+parameters:
+- name: latitude
+  type: number
+  required: false
+  label:
+    en_US: Latitude
+  human_description:
+    en_US: Latitude of one point, e.g. 38.8977. Not needed when Points is set.
+  llm_description: Latitude in decimal degrees for a single point. Not needed when points is set.
+  form: llm
+- name: longitude
+  type: number
+  required: false
+  label:
+    en_US: Longitude
+  human_description:
+    en_US: Longitude of one point, e.g. -77.0365. Not needed when Points is set.
+  llm_description: Longitude in decimal degrees for a single point. Not needed when points is set.
+  form: llm
+- name: height_m
+  type: number
+  required: false
+  label:
+    en_US: Height above ground (m)
+  human_description:
+    en_US: Optional planned height above ground level, in metres.
+  llm_description: Optional planned height above ground level in metres for the single point.
+  form: llm
+- name: alt_m
+  type: number
+  required: false
+  label:
+    en_US: Altitude MSL (m)
+  human_description:
+    en_US: Optional altitude above mean sea level, in metres.
+  llm_description: Optional altitude above mean sea level in metres for the single point.
+  form: llm
+- name: points
+  type: string
+  required: false
+  label:
+    en_US: Points (JSON)
+  human_description:
+    en_US: 'Optional JSON array of up to 1000 points, e.g. [{"lat": 38.89, "lon": -77.03, "height_m": 60}].'
+  llm_description: 'Optional JSON array of up to 1000 flight points, each {"lat": number, "lon": number, "height_m": optional
+    number, "alt_m": optional number}. When set, latitude and longitude are ignored.'
+  form: llm
+extra:
+  python:
+    source: tools/airspace_check.py

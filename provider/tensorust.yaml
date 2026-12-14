@@ -1,0 +1,54 @@
+identity:
+  author: tensorust
+  name: tensorust
+  label:
+    en_US: Tensorust
+  description:
+    en_US: Screen businesses against US restricted-party lists and check OFAC 50% ownership exposure, look up live LLM API
+      prices and price changes, and check drone flight points against FAA airspace and TFRs. Read-only, with Tensorust API
+      keys.
+  icon: icon.svg
+  tags:
+  - search
+  - business
+  - finance
+credentials_for_provider:
+  restricted_parties_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: Restricted Parties API key
+    placeholder:
+      en_US: urp_...
+    help:
+      en_US: For Screen Business and Ownership Exposure. Get a key at tensorust.com/restricted-parties.
+    url: https://tensorust.com/restricted-parties?channel=dify
+  llm_prices_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: LLM Prices Pro API key
+    placeholder:
+      en_US: lpp_live_...
+    help:
+      en_US: For LLM Model Price and LLM Price Changes. Get a Pro key at prices.tensorust.com.
+    url: https://prices.tensorust.com/?channel=dify#pricing
+  uas_key:
+    type: secret-input
+    required: false
+    label:
+      en_US: UAS Pro API key
+    placeholder:
+      en_US: tuas_live_...
+    help:
+      en_US: For Drone Airspace Check. Get a Pro key at uas.tensorust.com.
+    url: https://uas.tensorust.com/?channel=dify#pricing
+tools:
+- tools/screen_business.yaml
+- tools/ownership_exposure.yaml
+- tools/llm_model_price.yaml
+- tools/llm_price_changes.yaml
+- tools/airspace_check.yaml
+extra:
+  python:
+    source: provider/tensorust.py

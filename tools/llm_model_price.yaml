@@ -1,0 +1,34 @@
+identity:
+  name: llm_model_price
+  author: tensorust
+  label:
+    en_US: LLM Model Price
+description:
+  human:
+    en_US: The current API price of one LLM (input, output, cache and batch per 1M tokens) and its capabilities, checked
+      hourly.
+  llm: Returns the current API price of one LLM model from one provider in USD per 1 million tokens (input, output, cache
+    write, cache read, batch, long-context and other tiers), when the price was checked, and the model's capabilities
+    (context length, input modalities, supported parameters). Use it to compare models or estimate cost.
+parameters:
+- name: provider
+  type: string
+  required: true
+  label:
+    en_US: Provider
+  human_description:
+    en_US: Provider id, e.g. openai, anthropic, google, mistral, bedrock.
+  llm_description: Provider id in lowercase, one of anthropic, bedrock, cohere, deepseek, fireworks, google, groq, mistral, openai, openrouter, perplexity, together, xai.
+  form: llm
+- name: model
+  type: string
+  required: true
+  label:
+    en_US: Model
+  human_description:
+    en_US: Model id or alias, e.g. gpt-4o or claude-sonnet-4-6.
+  llm_description: Model id or alias as the provider names it, e.g. gpt-4o. Dated snapshots resolve to the base model.
+  form: llm
+extra:
+  python:
+    source: tools/llm_model_price.py

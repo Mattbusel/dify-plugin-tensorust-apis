@@ -1,0 +1,53 @@
+identity:
+  name: llm_price_changes
+  author: tensorust
+  label:
+    en_US: LLM Price Changes
+description:
+  human:
+    en_US: The latest LLM API price changes (models added, repriced or removed), newest window first, optionally for one
+      provider or model.
+  llm: Returns LLM API price change events (model added, price changed, model removed) with the date, provider, model, old
+    and new prices. Without a cursor it reads the most recent events. Filter by provider or model. Each event has a seq
+    number; pass next_cursor from an answer as cursor to read events after it.
+parameters:
+- name: limit
+  type: number
+  required: false
+  default: 50
+  label:
+    en_US: Limit
+  human_description:
+    en_US: How many of the latest change events to scan, 1 to 1000. Default 50.
+  llm_description: How many change events to scan, 1 to 1000. Default 50.
+  form: llm
+- name: provider
+  type: string
+  required: false
+  label:
+    en_US: Provider
+  human_description:
+    en_US: Optional provider id, e.g. openai.
+  llm_description: Optional provider id to keep only its events, e.g. openai.
+  form: llm
+- name: model
+  type: string
+  required: false
+  label:
+    en_US: Model
+  human_description:
+    en_US: Optional model id, e.g. gpt-4o.
+  llm_description: Optional model id or provider/model to keep only its events.
+  form: llm
+- name: cursor
+  type: number
+  required: false
+  label:
+    en_US: Cursor
+  human_description:
+    en_US: Optional. Read events after this seq number (next_cursor of an earlier answer).
+  llm_description: Optional. Return events with seq greater than this number. Leave empty for the latest events.
+  form: llm
+extra:
+  python:
+    source: tools/llm_price_changes.py
